@@ -32,7 +32,7 @@ https://docs.netapp.com/us-en/data-services-cloud-tiering/task-tiering-onprem-gc
 
 * Use * NetApp Copy and Sync* para sincronizar dados de ou para buckets do Google Cloud Storage.
 +
-Para começar, vá para a página Sistemas e arraste e solte o sistema de origem no sistema de destino. Seu sistema Google Cloud Storage pode ser a origem ou o destino.
+Para começar, vá para a página Sistemas e arraste e solte o sistema de origem no sistema de destino.  Seu sistema Google Cloud Storage pode ser a origem ou o destino.
 
 
 

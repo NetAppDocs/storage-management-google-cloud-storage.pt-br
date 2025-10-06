@@ -1,0 +1,41 @@
+---
+sidebar: sidebar 
+permalink: task-gcp-enable-data-services.html 
+keywords: google buckets, google storage, google cloud storage working environment, google cloud storage buckets, system 
+summary: Ao descobrir os buckets do Google Cloud Storage no NetApp Console, você pode usar os serviços de dados do NetApp para backup, divisão em camadas e sincronização de dados. 
+---
+= Use serviços de dados da NetApp com buckets do Google Cloud Storage
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Ao descobrir os buckets do Google Cloud Storage no NetApp Console, você pode usar os serviços de dados do NetApp para backup, divisão em camadas e sincronização de dados.
+
+* Use o * NetApp Backup and Recovery* para fazer backup de dados dos seus sistemas ONTAP locais e Cloud Volumes ONTAP para o armazenamento de objetos do Google Cloud.
++
+Para começar, acesse a página Sistemas e arraste e solte um sistema ONTAP local ou Cloud Volumes ONTAP no seu sistema Google Cloud Storage.
+
++
+https://docs.netapp.com/us-en/data-services-backup-recovery/concept-ontap-backup-to-cloud.html["Saiba mais sobre como fazer backup de dados do ONTAP no Google Cloud Storage"^] .
+
+* Use o * NetApp Cloud Tiering* para hierarquizar dados inativos de clusters ONTAP locais para o armazenamento de objetos do Google Cloud.
++
+Para começar, acesse a página Sistemas e arraste e solte um sistema ONTAP local no seu sistema Google Cloud Storage.
+
++
+https://docs.netapp.com/us-en/data-services-cloud-tiering/task-tiering-onprem-gcp.html["Saiba mais sobre como hierarquizar dados do ONTAP no Google Cloud Storage"^] .
+
+* Use * NetApp Copy and Sync* para sincronizar dados de ou para buckets do Google Cloud Storage.
++
+Para começar, vá para a página Sistemas e arraste e solte o sistema de origem no sistema de destino. Seu sistema Google Cloud Storage pode ser a origem ou o destino.
+
+
+
+Você também pode selecionar seu sistema Google Cloud Storage e clicar em *Copiar e sincronizar* no painel Serviços para sincronizar dados de ou para buckets do Cloud Storage.
+
+https://docs.netapp.com/us-en/data-services-copy-sync/concept-cloud-sync.html["Saiba mais sobre o serviço NetApp Copy and Sync"^] .

@@ -1,0 +1,43 @@
+---
+sidebar: sidebar 
+permalink: task-viewing-gcp-storage.html 
+keywords: google cloud storage buckets, google cloud storage, google cloud storage working environment, system 
+summary: Depois de instalar um agente do Console no Google Cloud, o NetApp Console pode descobrir automaticamente informações sobre os buckets do Google Cloud que residem na conta do Google onde o agente do Console está instalado.  Um sistema Google Cloud Storage é adicionado ao NetApp Console para que você possa visualizar essas informações. 
+---
+= Visualize seus buckets do Google Cloud Storage
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Depois de instalar um agente do Console no Google Cloud, o NetApp Console pode descobrir automaticamente informações sobre os buckets do Google Cloud Storage que residem na conta do Google onde o agente do Console está instalado.  Um sistema Google Cloud Storage é adicionado ao Console para que você possa visualizar essas informações.
+
+Você pode ver detalhes sobre seus buckets do Google Cloud Storage, incluindo localização, status de acesso, classe de armazenamento, capacidade total e usada e muito mais.  Esses buckets podem ser usados ​​como destinos para operações de backup e recuperação do NetApp , NetApp Cloud Tiering ou NetApp Copy and Sync.
+
+.Passos
+. https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-google.html["Instalar um agente de console"^]na conta do Google onde você deseja visualizar seus buckets do Google Cloud Storage.
+. No menu do NetApp Console, selecione *Armazenamento* e depois *Gerenciamento*.
+
+
+Você deverá ver automaticamente um sistema de armazenamento em nuvem do Google logo depois.
+
+image:screenshot-gcp-cloud-storage-we.png["Uma captura de tela de um sistema de armazenamento em nuvem do Google."]
+
+. Selecione o sistema e selecione uma ação no painel direito se quiser habilitar os serviços do NetApp Console com seu Google Cloud Storage.
++
+link:task-gcp-enable-data-services.html["Veja quais serviços do NetApp Console estão disponíveis e saiba como usá-los com seus buckets do Google Cloud Storage"] .
+
+. Selecione *Entrar no sistema* ou clique duas vezes no sistema para visualizar detalhes sobre os buckets na sua conta do Google.
++
+Além das colunas que aparecem por padrão, você pode rolar a página para visualizar propriedades adicionais do bucket; por exemplo, o número de rótulos e o tipo de criptografia que foi habilitado.
+
+
+
+.O que vem a seguir
+Você pode alterar algumas configurações do bucket diretamente do Console clicando emimage:button-horizontal-more.gif["o botão de três pontos a mais"] para um balde. link:task-change-gcp-bucket-settings.html["Clique aqui para mais detalhes"] .
+
+Você pode adicionar novos buckets clicando em *Adicionar bucket*. link:task-add-gcp-bucket.html["Clique aqui para mais detalhes"] .

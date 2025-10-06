@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: task-change-gcp-bucket-settings.html 
+keywords: google cloud storage buckets, google cloud storage, edit buckets, change buckets 
+summary: Quando o sistema Google Cloud Storage estiver disponível na página Sistemas, você poderá alterar algumas propriedades do bucket diretamente no NetApp Console. 
+---
+= Alterar as configurações do bucket do Google Cloud Storage
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Quando o sistema Google Cloud Storage estiver disponível na página Sistemas, você poderá alterar algumas propriedades do bucket diretamente no NetApp Console.
+
+Observe que você não pode alterar o nome do bucket, o projeto do Google ou as configurações de proteção.
+
+As propriedades do bucket que você pode alterar incluem:
+
+* Classe de armazenamento para todos os objetos futuros no bucket.
+* Você pode escolher adicionar, editar e remover rótulos dos objetos no bucket.
+* Modo de replicação turbo - somente se o bucket estiver em um local de região dupla.
+
+
+Você pode alterar essas configurações de bucket diretamente do NetApp Console clicando emimage:button-horizontal-more.gif["o botão de três pontos a mais"] e então *Editar detalhes do bucket* para um bucket.
+
+image:screenshot-edit-gcp-bucket.png["Uma captura de tela mostrando como selecionar o botão Editar detalhes do bucket para editar as propriedades do bucket."]
+
+
+
+== Alterar a classe de armazenamento
+
+A seção Classe de armazenamento permite que você faça apenas determinadas alterações:
+
+* Se _Autoclass_ foi selecionado quando o bucket foi criado, você pode desabilitar a Autoclass e selecionar outra classe de armazenamento.
+* Se qualquer outra classe de armazenamento foi selecionada quando o bucket foi criado, você pode alterar para qualquer outra classe de armazenamento, exceto _Autoclass_.
+
+
+Objetos que estavam em uma classe diferente permanecerão nessa classe, mas quaisquer novos objetos usarão a nova configuração de classe.
+
+
+
+== Adicionar ou alterar rótulos para objetos no bucket
+
+Rótulos são metadados que você pode usar para agrupar recursos para identificar aplicativos, ambientes, regiões, provedores de nuvem e muito mais.  Os rótulos consistem em uma chave e um valor.  Você pode adicionar rótulos a um bucket para que eles sejam aplicados aos objetos quando eles forem adicionados ao bucket.  Você também pode alterar e excluir rótulos e valores de rótulos.
+
+Depois de adicionar ou editar um rótulo, clique em *Aplicar* para salvar suas alterações.  Se quiser adicionar mais rótulos, clique em *Adicionar novo rótulo*.  Você pode adicionar até 10 rótulos por bucket.
+
+
+
+== Alterar se a replicação turbo está habilitada em locais de região dupla
+
+Se o bucket estiver em um local de região dupla, você poderá habilitar ou desabilitar se o modo de replicação turbo estará habilitado ou desabilitado.  A "replicação turbo" permite que você garanta redundância geográfica para todos os objetos recém-gravados dentro de uma meta de 15 minutos.
+
+Nenhum outro detalhe de localização pode ser alterado após a criação do bucket.

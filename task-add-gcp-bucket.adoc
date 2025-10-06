@@ -1,0 +1,103 @@
+---
+sidebar: sidebar 
+permalink: task-add-gcp-bucket.html 
+keywords: google cloud storage buckets, google cloud storage, add buckets 
+summary: Quando seu sistema Google Cloud Storage estiver disponível na página Sistemas, você poderá adicionar buckets adicionais diretamente do NetApp Console. 
+---
+= Adicionar buckets do Google Cloud Storage
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Quando seu sistema Google Cloud Storage estiver disponível na página Sistemas, você poderá adicionar buckets adicionais diretamente do NetApp Console.
+
+.Passos
+. Na página Sistemas, clique duas vezes no sistema Google Cloud Storage para visualizar a página Visão geral dos buckets do Google Cloud Storage e clique em *Adicionar bucket*.
++
+A página _Adicionar bucket_ é exibida.
+
+. Insira as informações necessárias na seção _Detalhes do projeto_.
++
+** *Nome do bucket* - Digite o nome que você deseja usar para o bucket. https://cloud.google.com/storage/docs/buckets#naming["Consulte a documentação do Google Cloud para obter os requisitos de nomenclatura"^] .
+** *Projeto do Google* - Selecione o projeto do Google que será o proprietário do bucket.  Este pode ser o projeto principal onde o agente do Console foi implantado ou pode ser um projeto diferente.  Se você não vir nenhum projeto adicional na lista suspensa, significa que você ainda não associou a conta de serviço do NetApp Console a outros projetos.  Acesse o console do Google Cloud, abra o serviço IAM e selecione o projeto.  Adicione a conta de serviço com a função NetApp Console a esse projeto.  Você precisará repetir esta etapa para cada projeto.  OBSERVAÇÃO: esta é a conta de serviço que você configurou para o NetApp Console, https://docs.netapp.com/us-en/console-setup-admin/task-set-up-permissions-google.html#set-up-permissions-for-the-connector["conforme descrito nesta página"^] .
+** *Rótulos* - Os rótulos são metadados para seus recursos do Google Cloud.  Você pode adicionar até 10 pares de chave:valor de rótulo ao criar um bucket. https://cloud.google.com/compute/docs/labeling-resources["Consulte a documentação do Google Cloud para obter mais informações sobre rótulos"^] .
+
+
+. Na seção _Localização_, selecione o tipo de local e a região (ou regiões) onde o bucket será criado.  Você pode selecionar entre três tipos diferentes de locais.
++
+[cols="35,65"]
+|===
+| Se você selecionar o "Tipo de localização"... | Em seguida selecione... 
+
+
+| Região | Uma única região do campo "Regiões disponíveis". 
+
+
+| Birregional  a| 
+A localização geográfica (um único continente) no campo "Locais disponíveis" e, em seguida, selecione duas regiões no campo "Regiões disponíveis".
+
+Você pode habilitar a "Replicação Turbo" se quiser garantir redundância geográfica para todos os objetos recém-gravados dentro de um prazo de 15 minutos.
+
+
+
+| Multirregião | A multirregião geográfica do campo "Multirregiões disponíveis". 
+|===
++
+Observe que todos os dados do Cloud Storage são redundantes em pelo menos duas zonas dentro de pelo menos um local geográfico assim que você os carrega. https://cloud.google.com/storage/docs/locations["Consulte a documentação do Google Cloud para obter mais informações sobre os locais dos buckets."^] .
+
+. Na seção _Classe de armazenamento_, selecione a classe de armazenamento a ser usada para objetos no seu bucket.  Você pode selecionar entre quatro classes de armazenamento ou selecionar _Autoclasse_ e o Google ajusta a classe conforme necessário.
++
+** *Padrão* - Melhor para dados acessados com frequência (dados "quentes") ou armazenados apenas por breves períodos de tempo.
+** *Nearline* - Um serviço de armazenamento de baixo custo e altamente durável para armazenar dados acessados com pouca frequência.
+** *Coldline* - Um serviço de armazenamento de custo muito baixo e altamente durável para armazenar dados acessados com pouca frequência.
+** *Arquivo* - O serviço de armazenamento de menor custo e alta durabilidade para arquivamento de dados, backup on-line e recuperação de desastres.
+** *Autoclass* - Transita automaticamente objetos no seu bucket para as classes de armazenamento apropriadas com base no padrão de acesso de cada objeto.
++
+O custo e as taxas de recuperação são diferentes para cada classe de armazenamento. https://cloud.google.com/storage/docs/storage-classes["Consulte a documentação do Google Cloud para obter mais informações sobre classes de armazenamento"^] .
+
+
+
+. Na seção _Proteção_, escolha se deseja usar alguma ferramenta de proteção de dados para proteger objetos no bucket ou qualquer configuração de criptografia de dados para proteger o acesso aos seus dados.
++
+*Ferramentas de proteção de dados*
+
++
+** *Nenhum* - Por padrão, nenhuma ferramenta de proteção está habilitada no bucket.
+** *Versão de objeto* - A versão de objeto é um meio de manter várias versões de um objeto no mesmo bucket.  O bucket retém uma versão não atual do objeto sempre que você atualiza, substitui ou exclui uma versão ativa do objeto, mantendo continuamente uma versão protegida do objeto.  Ao selecionar "Versão de objeto", você pode especificar duas opções:
++
+*** *Número máximo de versões por objeto* - Insira o número de versões não atuais por objeto que serão criadas.
+*** *Expirar versões não atuais após* - Insira o número de dias após os quais os objetos mais antigos e não atuais serão removidos.
+
+
+** *Política de retenção* - Uma política de retenção garante que todos os objetos atuais e futuros no bucket não possam ser excluídos ou substituídos até atingirem a idade definida na política de retenção.  Ao selecionar "Política de retenção", você pode especificar duas opções:
++
+*** *Reter objetos por* - Insira o número de segundos, dias, meses ou anos que os objetos serão retidos.
+*** *Período de tempo* - Selecione se o tempo está em segundos, dias, meses ou anos.
++
+As ferramentas de proteção de política de retenção e controle de versão de objetos não podem ser ativadas ao mesmo tempo.  Consulte a documentação do Google Cloud para https://cloud.google.com/storage/docs/object-versioning["mais informações sobre controle de versão de objetos"^] , e https://cloud.google.com/storage/docs/bucket-lock["mais informações sobre políticas de retenção"^] .
+
+
+
+
+
++
+*Ferramentas de criptografia de dados*
+
++
+** *Chave de criptografia gerenciada pelo Google* - Por padrão, as chaves de criptografia gerenciadas pelo Google são usadas para criptografar seus dados.
+** *Chave de criptografia gerenciada pelo cliente* - Você pode usar suas próprias chaves gerenciadas pelo cliente para criptografar dados em vez de usar as chaves de criptografia padrão gerenciadas pelo Google.  Se você planeja usar suas próprias chaves gerenciadas pelo cliente, será necessário criá-las antes para poder selecioná-las nesta página.
++
+As chaves podem estar no mesmo Projeto que o bucket, ou você pode selecionar um Projeto diferente.
+
++
+Consulte a documentação do Google Cloud para https://cloud.google.com/storage/docs/encryption/default-keys["mais informações sobre chaves de criptografia gerenciadas pelo Google"^] , e https://cloud.google.com/storage/docs/encryption/customer-managed-keys["mais informações sobre chaves de criptografia gerenciadas pelo cliente"^] .
+
+
+
+. Clique em *Adicionar* e o bucket será criado.
+

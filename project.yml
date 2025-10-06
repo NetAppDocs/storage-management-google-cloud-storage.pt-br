@@ -1,0 +1,39 @@
+---
+settings:
+  name: Google Cloud Storage
+  internal:
+    pdf_enabled: true
+  prod:
+    pdf_enabled: true
+    harmony_enabled: false
+  rss_page: whats-new.html
+  langs: pt-br,us-en,de-de,es-es,fr-fr,it-it,ja-jp,ko-kr,zh-cn,zh-tw
+sidebar:
+  entries:
+  - title: Documentação do Google Cloud Storage
+    url: "/index.html"
+  - title: Notas de lançamento
+    url: "/whats-new.html"
+  - title: Começar
+    entries:
+    - title: Visualize seus buckets do Google Cloud Storage
+      url: "/task-viewing-gcp-storage.html"
+  - title: Gerenciar buckets do Google Cloud Storage
+    entries:
+    - title: Adicionar novos buckets
+      url: "/task-add-gcp-bucket.html"
+    - title: Alterar configurações do bucket
+      url: "/task-change-gcp-bucket-settings.html"
+    - title: Use serviços de dados da NetApp com buckets do Google Cloud Storage
+      url: "/task-gcp-enable-data-services.html"
+  - title: Conhecimento e suporte
+    entries:
+    - title: Registre-se para obter suporte
+      url: "/task-support-registration.html"
+    - title: Obter ajuda
+      url: "/task-get-help.html"
+  - title: Avisos legais
+    url: "/legal-notices.html"
+product-family:
+  name: Storage Management
+  repo: storage-management-family

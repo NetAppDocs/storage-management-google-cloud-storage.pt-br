@@ -31,6 +31,7 @@ image:screenshot-edit-gcp-bucket.png["Uma captura de tela mostrando como selecio
 
 
 
+[[change-the-storage-class]]
 == Alterar a classe de armazenamento
 
 A seção Classe de armazenamento permite que você faça apenas determinadas alterações:
@@ -43,6 +44,7 @@ Objetos que estavam em uma classe diferente permanecerão nessa classe, mas quai
 
 
 
+[[add-or-change-labels-for-objects-in-the-bucket]]
 == Adicionar ou alterar rótulos para objetos no bucket
 
 Rótulos são metadados que você pode usar para agrupar recursos para identificar aplicativos, ambientes, regiões, provedores de nuvem e muito mais.  Os rótulos consistem em uma chave e um valor.  Você pode adicionar rótulos a um bucket para que eles sejam aplicados aos objetos quando eles forem adicionados ao bucket.  Você também pode alterar e excluir rótulos e valores de rótulos.
@@ -51,6 +53,7 @@ Depois de adicionar ou editar um rótulo, clique em *Aplicar* para salvar suas a
 
 
 
+[[change-whether-turbo-replication-is-enabled-in-dual-region-locations]]
 == Alterar se a replicação turbo está habilitada em locais de região dupla
 
 Se o bucket estiver em um local de região dupla, você poderá habilitar ou desabilitar se o modo de replicação turbo estará habilitado ou desabilitado.  A "replicação turbo" permite que você garanta redundância geográfica para todos os objetos recém-gravados dentro de uma meta de 15 minutos.
